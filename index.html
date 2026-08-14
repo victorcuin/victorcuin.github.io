@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Victor Cuin — A Working Collection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;0,9..144,700;1,9..144,450;1,9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2EEE4;
+    --paper-deep:#EAE4D6;
+    --ink:#211E1B;
+    --moss:#3F5443;
+    --moss-deep:#2C3D30;
+    --stamp:#BD4B2C;
+    --gray:#87806F;
+    --rule:#D8D0BE;
+    --white:#FBFAF6;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  a{color:inherit;}
+  :focus-visible{outline:2px solid var(--stamp); outline-offset:3px;}
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ===== MASTHEAD BAR ===== */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:var(--paper);
+    border-bottom:1px solid var(--rule);
+  }
+  .topbar-inner{
+    max-width:1180px; margin:0 auto; padding:16px 32px;
+    display:flex; align-items:center; justify-content:space-between;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px; letter-spacing:0.08em; text-transform:uppercase;
+  }
+  .topbar-left{display:flex; gap:28px;}
+  .topbar-left a{text-decoration:none; color:var(--ink); opacity:0.72; transition:opacity .15s;}
+  .topbar-left a:hover{opacity:1; color:var(--stamp);}
+  .topbar-right{color:var(--gray);}
+
+  /* ===== HERO / COVER ===== */
+  .cover{
+    padding:76px 0 56px;
+    border-bottom:1px solid var(--rule);
+  }
+  .cover-eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--moss); margin-bottom:22px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .cover-eyebrow::before{
+    content:''; width:26px; height:1px; background:var(--moss);
+  }
+  h1.cover-title{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-optical-sizing:auto;
+    font-size:clamp(56px,9vw,124px);
+    line-height:0.94;
+    margin:0 0 28px;
+    letter-spacing:-0.01em;
+  }
+  h1.cover-title em{
+    font-style:italic;
+    font-weight:450;
+    color:var(--moss);
+  }
+  .cover-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:48px;
+    align-items:end;
+  }
+  .cover-dek{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-weight:450;
+    font-size:clamp(19px,2.2vw,25px);
+    line-height:1.5;
+    color:var(--ink);
+    max-width:46ch;
+  }
+  .coverlines{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    line-height:2.3;
+    text-align:right;
+    color:var(--gray);
+  }
+  .coverlines strong{color:var(--ink); font-weight:500;}
+
+  /* ===== CONTENTS STRIP ===== */
+  .contents{
+    padding:20px 0;
+    border-bottom:1px solid var(--rule);
+    display:flex;
+    gap:0;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.04em;
+  }
+  
+  #contents, #feature-01, #feature-02, #about {
+  scroll-margin-top: 90px;
+  }
+
+  .contents-item{
+    flex:1;
+    display:flex; align-items:baseline; gap:10px;
+    padding:6px 20px;
+    border-left:1px solid var(--rule);
+    text-decoration:none; color:var(--ink);
+  }
+  .contents-item:first-child{border-left:none; padding-left:0;}
+  .contents-num{color:var(--stamp); font-weight:500;}
+  .contents-label{color:var(--gray); text-transform:uppercase; font-size:10.5px; letter-spacing:0.06em;}
+  .contents-item .contents-title{color:var(--ink);}
+  .contents-item.disabled{color:var(--gray);}
+  .contents-item.disabled .contents-title{color:var(--gray);}
+
+  /* ===== FEATURE SECTIONS ===== */
+  .feature{
+    padding:96px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .feature-head{
+    display:grid;
+    grid-template-columns:120px 1fr;
+    gap:32px;
+    margin-bottom:52px;
+  }
+  .feature-index{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    color:var(--gray);
+    padding-top:10px;
+  }
+  .feature-index .n{
+    display:block;
+    font-size:44px;
+    color:var(--stamp);
+    line-height:1;
+    margin-bottom:6px;
+  }
+  h2.feature-title{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(38px,5vw,60px);
+    line-height:1.02;
+    margin:0 0 18px;
+    letter-spacing:-0.01em;
+  }
+  .feature-sub{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--moss);
+    margin-bottom:20px;
+  }
+  .feature-dropcap{
+    font-size:18px;
+    line-height:1.7;
+    max-width:64ch;
+    color:var(--ink);
+  }
+  .feature-dropcap::first-letter{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:74px;
+    float:left;
+    line-height:0.8;
+    padding-right:12px;
+    padding-top:6px;
+    color:var(--moss);
+  }
+
+  /* hero image */
+  .feature-hero-img{
+    margin:52px 0 44px;
+    border:1px solid var(--rule);
+    background:var(--white);
+    box-shadow:0 24px 48px -24px rgba(33,30,27,0.28);
+  }
+  .figure-cap{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--gray);
+    margin-top:10px;
+    padding-left:2px;
+  }
+
+  /* stat strip */
+  .stat-strip{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--rule);
+    border:1px solid var(--rule);
+    margin:48px 0;
+  }
+  .stat{
+    background:var(--paper-deep);
+    padding:26px 24px;
+  }
+  .stat-num{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:34px;
+    color:var(--moss-deep);
+    line-height:1;
+  }
+  .stat-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--gray);
+    margin-top:8px;
+  }
+
+  /* motion clip callout */
+  .motion-block{
+    margin:52px 0;
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:40px;
+    align-items:center;
+  }
+  .motion-note{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    line-height:1.9;
+    color:var(--gray);
+  }
+  .motion-note .tag{
+    display:inline-block;
+    font-size:10px;
+    letter-spacing:0.08em;
+    color:var(--stamp);
+    border:1px solid var(--stamp);
+    padding:3px 8px;
+    margin-bottom:14px;
+  }
+  .motion-note p{color:var(--ink); font-size:14.5px; line-height:1.7;}
+  .motion-img{
+    border:1px solid var(--rule);
+    background:var(--white);
+  }
+
+  /* detail grid */
+  .detail-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+    margin:56px 0 12px;
+  }
+  .detail-card{
+    background:var(--white);
+    border:1px solid var(--rule);
+  }
+  .detail-card img{width:100%;}
+  .detail-card-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    padding:12px 14px;
+    color:var(--gray);
+    border-top:1px solid var(--rule);
+  }
+  .detail-card-label strong{color:var(--ink); font-weight:500; display:block; margin-bottom:2px; font-size:12.5px;}
+
+  /* tags row */
+  .stack-row{
+    display:flex; flex-wrap:wrap; gap:10px;
+    margin:44px 0 8px;
+  }
+  .stack-chip{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    padding:7px 13px;
+    border:1px solid var(--ink);
+    color:var(--ink);
+  }
+
+  .feature-links{
+    display:flex; gap:24px;
+    margin-top:36px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+  }
+  .feature-links a{
+    text-decoration:none;
+    color:var(--moss-deep);
+    border-bottom:1px solid var(--moss-deep);
+    padding-bottom:2px;
+    transition:opacity .15s;
+  }
+  .feature-links a:hover{opacity:0.65;}
+
+  /* ===== NEXT ISSUE (nihongo placeholder) ===== */
+  .next-issue{
+    padding:96px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .next-issue-inner{
+    display:grid;
+    grid-template-columns:120px 1fr;
+    gap:32px;
+  }
+  .next-issue-index{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px; color:var(--gray); padding-top:10px;
+  }
+  .next-issue-index .n{
+    display:block; font-size:44px; color:var(--rule); line-height:1; margin-bottom:6px;
+  }
+  .next-issue-card{
+    border:1px dashed var(--rule);
+    padding:56px 44px;
+    background:repeating-linear-gradient(135deg, var(--paper-deep), var(--paper-deep) 12px, var(--paper) 12px, var(--paper) 24px);
+  }
+  .next-issue-sub{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--gray); margin-bottom:16px;
+  }
+  h2.next-issue-title{
+    font-family:'Fraunces',serif;
+    font-weight:600; font-style:italic;
+    font-size:clamp(32px,4vw,46px);
+    color:var(--gray);
+    margin:0 0 16px;
+  }
+  .next-issue-desc{
+    font-size:15px; line-height:1.75; color:var(--gray); max-width:60ch;
+  }
+
+  /* ===== ABOUT / MASTHEAD FOOTER ===== */
+  .about{
+    padding:96px 0 64px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+  }
+  .about-eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--moss); margin-bottom:20px;
+  }
+  h2.about-title{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(32px,4vw,46px);
+    margin:0 0 24px;
+    line-height:1.05;
+  }
+  .about-body{
+    font-size:16px; line-height:1.85; color:var(--ink);
+  }
+  .about-body p{margin:0 0 18px;}
+  .about-facts{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    line-height:2.6;
+  }
+  .about-facts dt{color:var(--gray); display:inline-block; width:130px; text-transform:uppercase; font-size:11px; letter-spacing:0.05em; vertical-align:top;}
+  .about-facts dd{display:inline; margin:0; color:var(--ink);}
+  .about-facts .row{display:block; margin-bottom:2px;}
+
+  .contact-block{
+    margin-top:36px;
+    padding-top:28px;
+    border-top:1px solid var(--rule);
+  }
+  .contact-links{
+    display:flex; flex-direction:column; gap:10px;
+    font-family:'Fraunces',serif; font-style:italic; font-weight:450;
+    font-size:22px;
+  }
+  .contact-links a{text-decoration:none; color:var(--ink); position:relative; width:fit-content;}
+  .contact-links a::after{
+    content:''; position:absolute; left:0; bottom:-2px; width:100%; height:1px;
+    background:var(--stamp); transform:scaleX(0); transform-origin:left; transition:transform .25s;
+  }
+  .contact-links a:hover::after{transform:scaleX(1);}
+
+  .colophon{
+    border-top:1px solid var(--rule);
+    padding:28px 0;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--gray);
+    display:flex; justify-content:space-between;
+    letter-spacing:0.03em;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:860px){
+    .wrap{padding:0 20px;}
+    .topbar-inner{padding:14px 20px;}
+    .topbar-left{gap:16px;}
+    .cover{padding:52px 0 40px;}
+    .cover-grid{grid-template-columns:1fr; gap:24px;}
+    .coverlines{text-align:left;}
+    .contents{flex-direction:column;}
+    .contents-item{border-left:none; border-top:1px solid var(--rule); padding:14px 0;}
+    .contents-item:first-child{border-top:none;}
+    .feature{padding:64px 0;}
+    .feature-head{grid-template-columns:1fr; gap:8px;}
+    .feature-index{padding-top:0;}
+    .feature-index .n{font-size:32px; margin-bottom:0; display:inline; margin-right:10px;}
+    .stat-strip{grid-template-columns:1fr;}
+    .motion-block{grid-template-columns:1fr;}
+    .detail-grid{grid-template-columns:1fr 1fr;}
+    .next-issue-inner{grid-template-columns:1fr;}
+    .next-issue-card{padding:36px 24px;}
+    .about{grid-template-columns:1fr; gap:40px;}
+    .colophon{flex-direction:column; gap:6px;}
+  }
+  @media (max-width:520px){
+    .detail-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body id="top">
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="#top">Contents</a>
+        <a href="#contents">Work</a>
+        <a href="#about">About</a>
+        <a href="Victor_Cuin_Tech_Resume_Japan.pdf" target="_blank">Resume</a>
+      </div>
+      <div class="topbar-right">Tokyo, JP — Issue 01</div>
+    </div>
+  </div>
+
+  <header class="cover wrap">
+    <div class="cover-eyebrow">A Working Collection — Issue 01</div>
+    <h1 class="cover-title">Victor Cuin<br><em>cataloged.</em></h1>
+    <div class="cover-grid">
+      <p class="cover-dek">Software engineer in Tokyo, coming off two years in operations at Waymo and two years studying Japanese full-time. Every project here is a kind of collection, built to be added to. This issue covers what's been built since, starting with a full-stack card tracker for a hobby that got a little out of hand.</p>
+      <div class="coverlines">
+        <div><strong>CS Degree</strong> · Software Engineering Emphasis</div>
+        <div><strong>Ex-Waymo</strong> · Engineering Operations</div>
+        <div><strong>Japanese</strong> · N2 Level</div>
+        <div><strong>Visa</strong> · Sponsored, Tokyo-based</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="contents wrap" id="contents">
+    <a class="contents-item" href="#feature-01">
+      <span class="contents-num">01</span>
+      <span class="contents-title">Pokémon Card Tracker</span>
+    </a>
+    <a class="contents-item" href="#feature-02">
+      <span class="contents-num">02</span>
+      <span class="contents-title">Nihongo Practice</span>
+    </a>
+    <a class="contents-item" href="#about">
+      <span class="contents-num">03</span>
+      <span class="contents-title">About / Contact</span>
+    </a>
+  </nav>
+
+  <!-- ===================== FEATURE 01 : POKEMON TRACKER ===================== -->
+  <section class="feature wrap" id="feature-01">
+    <div class="feature-head">
+      <div class="feature-index"><span class="n">01</span>Feature</div>
+      <div>
+        <div class="feature-sub">Full-Stack · React, Flask, SQLite</div>
+        <h2 class="feature-title">The Card Tracker</h2>
+        <p class="feature-dropcap">A collection and price manager built the way a real binder works. Cards you can search, price, reorder by feel, and put up for trade. It started as a way to track a growing Pokémon card collection and turned into a full marketplace: live eBay price comps, drag-and-drop organizing, and a public trading floor other collectors can browse.</p>
+      </div>
+    </div>
+
+    <figure class="feature-hero-img">
+      <img src="assets/collection-dashboard.webp" alt="Card tracker collection dashboard showing total cards, total value, and average value stats above a grid of Pokémon cards">
+    </figure>
+    <div class="figure-cap">My Collection: live totals, custom sort order, tag filters</div>
+
+    <div class="stat-strip">
+      <div class="stat">
+        <div class="stat-num">20,000+</div>
+        <div class="stat-label">Cards in local database</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">Live</div>
+        <div class="stat-label">eBay price comparisons</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">P2P</div>
+        <div class="stat-label">Trade &amp; sale marketplace</div>
+      </div>
+    </div>
+
+    <p class="feature-dropcap" style="margin-top:44px;">Search pulls from a local database of thousands of cards, spanning every set and variant. Every card carries a market price pulled from recent sales, so a collection's total value is never a guess.</p>
+
+    <div class="detail-grid">
+      <div class="detail-card">
+        <img src="assets/search-results.webp" alt="Search results for Charizard showing four card variants with prices">
+        <div class="detail-card-label"><strong>Search</strong>Instant results across sets &amp; rarities</div>
+      </div>
+      <div class="detail-card">
+        <img src="assets/card-detail.webp" alt="Card detail page for a rare Charizard Star card with market price and other printings">
+        <div class="detail-card-label"><strong>Card detail</strong>Market price, artist, other printings</div>
+      </div>
+      <div class="detail-card">
+        <img src="assets/added-toast.webp" alt="Confirmation message reading Charizard Star added to collection">
+        <div class="detail-card-label"><strong>Add to collection</strong>One click, instant feedback</div>
+      </div>
+    </div>
+
+    <div class="motion-block">
+      <div class="motion-note">
+        <span class="tag">In motion</span>
+        <p>Cards reorder by drag, the way you'd rearrange a real binder. Pull a favorite to the front, organize the way you'd like. It's a small detail, but it's the one that makes a collection feel like <em>yours</em> instead of a database row.</p>
+      </div>
+      <img class="motion-img" src="assets/drag-reorder.gif" alt="Animated demo of dragging a card to reorder the collection grid" loading="lazy">
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail-card">
+        <img src="assets/ebay-comps.webp" alt="Live eBay listings pulled in for a Charizard Gold Star card with prices and links">
+        <div class="detail-card-label"><strong>eBay comps</strong>Real listings, pulled live via the eBay API</div>
+      </div>
+      <div class="detail-card">
+        <img src="assets/listing-modal.webp" alt="List Crobat modal with price, condition, location, and shipping options">
+        <div class="detail-card-label"><strong>List a card</strong>Price, condition, shipping. Set once, live everywhere</div>
+      </div>
+      <div class="detail-card">
+        <img src="assets/marketplace.webp" alt="Marketplace page showing two cards listed for sale and trade by other collectors">
+        <div class="detail-card-label"><strong>Marketplace</strong>Browse what other collectors are trading</div>
+      </div>
+    </div>
+
+    <div class="detail-grid" style="grid-template-columns:1fr 1fr;">
+      <div class="detail-card">
+        <img src="assets/find-collectors.webp" alt="Find Collectors search page">
+        <div class="detail-card-label"><strong>Find collectors</strong>Search other users by name</div>
+      </div>
+      <div class="detail-card">
+        <img src="assets/user-profile.webp" alt="Public collector profile page showing card count and collection value">
+        <div class="detail-card-label"><strong>Public profiles</strong>Every collector's binder, browsable</div>
+      </div>
+    </div>
+
+    <div class="stack-row">
+      <span class="stack-chip">React</span>
+      <span class="stack-chip">TypeScript</span>
+      <span class="stack-chip">Flask</span>
+      <span class="stack-chip">SQLite</span>
+      <span class="stack-chip">JWT Auth</span>
+      <span class="stack-chip">dnd-kit</span>
+      <span class="stack-chip">eBay API</span>
+    </div>
+
+    <div class="feature-links">
+      <a href="https://github.com/victorcuin" target="_blank" rel="noopener">GitHub Profile →</a>
+    </div>
+  </section>
+
+  <!-- ===================== FEATURE 02 : NIHONGO PRACTICE ===================== -->
+  <section class="feature wrap" id="feature-02">
+    <div class="feature-head">
+      <div class="feature-index"><span class="n">02</span>Feature</div>
+      <div>
+        <div class="feature-sub">Vocabulary Trainer · React, Flask, SQLite</div>
+        <h2 class="feature-title">Nihongo Practice</h2>
+        <p class="feature-dropcap">Built while studying for the N2 exam, this is a vocabulary trainer organized the way a real study binder works, words sorted into sets, a struggling pile for what needs more reps, and a single mastered pile shared across the whole collection once a word sticks. The homepage doubles as a small magazine of Japanese music, books, and culture worth browsing so opening the app feels like checking in on something you like, not starting a study session.</p>
+      </div>
+    </div>
+
+    <figure class="feature-hero-img">
+      <img src="assets/n-featured.webp" alt="Nihongo Practice homepage showing Featured Content magazine-style layout with a sidebar for Practice Sets, Mastered Words, and adding new words">
+    </figure>
+    <div class="figure-cap">Home: a magazine-style landing page, not a dashboard</div>
+
+    <div class="stat-strip">
+      <div class="stat">
+        <div class="stat-num">658</div>
+        <div class="stat-label">Words tracked across all sets</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2 modes</div>
+        <div class="stat-label">Practice by reading or by meaning</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1 pile</div>
+        <div class="stat-label">Global mastered list, shared everywhere</div>
+      </div>
+    </div>
+
+    <p class="feature-dropcap" style="margin-top:44px;">Words are grouped into practice sets by topics for n2. Job hunting, family, school so studying stays contextual instead of a flat alphabetical list. Each set tracks its own struggling words automatically; get one wrong enough times and it surfaces on its own for extra reps.</p>
+
+    <div class="detail-grid">
+      <div class="detail-card">
+        <img src="assets/n-practice-sets.webp" alt="Practice Sets grid showing dozens of vocabulary sets organized by topic, in kanji and English">
+        <div class="detail-card-label"><strong>Practice sets</strong>Organized by topic, not alphabetized</div>
+      </div>
+      <div class="detail-card">
+        <img src="assets/n-practice-mode.webp" alt="Choose Practice Mode screen with Practice by Reading, Practice by Meaning, and Practice Struggling Words options">
+        <div class="detail-card-label"><strong>Choose your mode</strong>Reading, meaning, or targeted review</div>
+      </div>
+      <div class="detail-card">
+        <img src="assets/n-word-grid.webp" alt="Word grid for the Finding Employment set showing kanji, hiragana, and English meaning for each card">
+        <div class="detail-card-label"><strong>Word grid</strong>Kanji, reading, and meaning at a glance</div>
+      </div>
+    </div>
+
+    <div class="motion-block">
+      <div class="motion-note">
+        <span class="tag">In motion</span>
+        <p>Type the hiragana reading for a kanji word, submit, and get instant feedback, the correct reading is always shown.</p>
+      </div>
+      <img class="motion-img" src="assets/nihongo_reading.gif" alt="Animated demo of typing a hiragana reading and receiving correct-answer feedback">
+    </div>
+
+    <div class="motion-block">
+      <div class="motion-note">
+        <span class="tag">In motion</span>
+        <p>The meaning mode works the same way in the other direction, see the kanji, type the English. Wrong answers show the right one immediately, no guessing twice.</p>
+      </div>
+      <img class="motion-img" src="assets/nihongo_meaning.gif" alt="Animated demo of typing an English meaning and receiving wrong-answer feedback with the correct meaning shown">
+    </div>
+
+    <div class="detail-grid" style="grid-template-columns:1fr 1fr;">
+      <div class="detail-card">
+        <img src="assets/n-mastered.webp" alt="Mastered Words page showing 22 words mastered across all sets with correct and incorrect answer counts">
+        <div class="detail-card-label"><strong>Mastered words</strong>One shared pile, a word stays mastered everywhere</div>
+      </div>
+      <div class="detail-card">
+        <img src="assets/n-all-words.webp" alt="All Words page showing the full 658-word vocabulary collection">
+        <div class="detail-card-label"><strong>Full collection</strong>Every word tracked, searchable in one place</div>
+      </div>
+    </div>
+
+    <p class="feature-dropcap" style="margin-top:44px;"><em>Currently in progress:</em> integrating an AI model to generate natural example sentences for each word, so reading practice moves beyond isolated vocabulary into real context.</p>
+
+    <div class="stack-row">
+      <span class="stack-chip">React</span>
+      <span class="stack-chip">Flask</span>
+      <span class="stack-chip">SQLite</span>
+      <span class="stack-chip">Gemini API</span>
+    </div>
+
+    <div class="feature-links">
+      <a href="https://github.com/victorcuin/nihongo-practice" target="_blank" rel="noopener">GitHub Repo →</a>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section class="about wrap" id="about">
+    <div>
+      <div class="about-eyebrow">03 / About</div>
+      <h2 class="about-title">From ops to engineering, by way of Tokyo.</h2>
+      <div class="about-body">
+        <p>I spent two years at Waymo coordinating engineering operations before deciding to build things myself instead of just supporting the people who do. Around the same time, I moved to Tokyo to study Japanese full-time, two years at KAI Japanese Language School, now sitting around N2.</p>
+        <p>I'm currently based in Tokyo on a sponsored visa, teaching English while job hunting for software engineering roles and building full-stack projects in the meantime. I care more about understanding how something works than memorizing the fastest way to make it work.</p>
+      </div>
+    </div>
+    <div>
+      <dl class="about-facts">
+        <div class="row"><dt>Based</dt><dd>Tokyo, Japan</dd></div>
+        <div class="row"><dt>Education</dt><dd>B.S. Computer Science, CSU Monterey Bay</dd></div>
+        <div class="row"><dt>Prior role</dt><dd>Sr. Engineering Ops Specialist, Waymo</dd></div>
+        <div class="row"><dt>Languages</dt><dd>English (native), Japanese (N2)</dd></div>
+        <div class="row"><dt>Status</dt><dd>Visa sponsored, open to SWE roles</dd></div>
+      </dl>
+      <div class="contact-block">
+        <div class="contact-links">
+          <a href="https://github.com/victorcuin" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/victor-cuin/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="mailto:victorcuin1997@gmail.com">Email →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="colophon wrap">
+    <span>Field Notes — Victor Cuin, Issue 01</span>
+    <span>Tokyo, 2026</span>
+  </div>
+
+</body>
+</html>
